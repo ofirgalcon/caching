@@ -1,4 +1,4 @@
-i18n_title: caching.listing_title_legacy
+i18n_title: caching.reporttitle_legacy
 js_link: module/caching/js/caching
 not_null_column: caching.publicaddress
 table:

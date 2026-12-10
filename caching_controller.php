@@ -35,12 +35,7 @@ class Caching_controller extends Module_controller
     public function get_reachable_cache_name()
     {
         $obj = new View();
-        if (! $this->authorized()) {
-            $obj->view('json', array('msg' => 'Not authorized'));
-            return;
-        }
-
-        // One status row per machine (metric history rows have null reachability)
+// One status row per machine (metric history rows have null reachability)
         $sql = "SELECT serial_number, reachability
                 FROM caching
                 LEFT JOIN reportdata USING (serial_number)
@@ -103,12 +98,7 @@ class Caching_controller extends Module_controller
         $serial_number = preg_replace("/[^A-Za-z0-9_\-]/", '', $serial_number);
 
         $obj = new View();
-        if (! $this->authorized()) {
-            $obj->view('json', array('msg' => 'Not authorized'));
-            return;
-        }
-
-        $queryobj = new Caching_model();
+$queryobj = new Caching_model();
 
         // Check which version of data to return
         $sqlcheck = "SELECT startupstatus, expirationdate
@@ -380,12 +370,7 @@ class Caching_controller extends Module_controller
     public function caching_graph()
     {
         $obj = new View();
-        if (! $this->authorized()) {
-            $obj->view('json', array('msg' => 'Not authorized'));
-            return;
-        }
-
-        $cachingdata = new Caching_model();
+$cachingdata = new Caching_model();
         $pastThirtyOne = (time()-2678400);
 
         // bytespurgedtotal represents purge amount per time period (60 min), so SUM per machine per day
@@ -503,12 +488,7 @@ class Caching_controller extends Module_controller
         $serial_number = preg_replace("/[^A-Za-z0-9_\-]/", '', $serial_number);
         
         $obj = new View();
-        if (! $this->authorized()) {
-            $obj->view('json', array('msg' => 'Not authorized'));
-            return;
-        }
-
-        $cachingdata = new Caching_model();
+$cachingdata = new Caching_model();
         $pastThirtyOne = (time()-2678400);
 
         // bytespurgedtotal represents purge amount per time period (60 min), so SUM per day
@@ -593,12 +573,7 @@ class Caching_controller extends Module_controller
      public function caching_widget()
      {
         $obj = new View();
-        if (! $this->authorized()) {
-            $obj->view('json', array('msg' => 'Not authorized'));
-            return;
-        }
-
-        $queryobj = new Caching_model();
+$queryobj = new Caching_model();
         $pastThirtyOne = (time()-2678400);
 
         // bytespurgedtotal represents purge amount per time period (60 min), so SUM per machine per day
@@ -675,12 +650,7 @@ class Caching_controller extends Module_controller
         $serial_number = preg_replace("/[^A-Za-z0-9_\-]/", '', $serial_number);
         
         $obj = new View();
-        if (! $this->authorized()) {
-            $obj->view('json', array('msg' => 'Not authorized'));
-            return;
-        }
-
-        $queryobj = new Caching_model();
+$queryobj = new Caching_model();
         $pastThirtyOne = (time()-2678400);
 
         $sql = "SELECT sum(bytesfromcachetoclients) AS fromcache,
@@ -705,12 +675,7 @@ class Caching_controller extends Module_controller
      public function caching_media_widget()
      {
         $obj = new View();
-        if (! $this->authorized()) {
-            $obj->view('json', array('msg' => 'Not authorized'));
-            return;
-        }
-
-        $queryobj = new Caching_model();
+$queryobj = new Caching_model();
 
         $sql = "SELECT sum(booksdata) AS books,
                         sum(musicdata) AS music,
@@ -737,12 +702,7 @@ class Caching_controller extends Module_controller
      public function caching_software_widget()
      {
         $obj = new View();
-        if (! $this->authorized()) {
-            $obj->view('json', array('msg' => 'Not authorized'));
-            return;
-        }
-
-        $queryobj = new Caching_model();
+$queryobj = new Caching_model();
 
         $sql = "SELECT sum(appletvsoftware) AS appletv,
                         sum(macsoftware) AS mac,
@@ -769,12 +729,7 @@ class Caching_controller extends Module_controller
      public function caching_icloud_widget()
      {
         $obj = new View();
-        if (! $this->authorized()) {
-            $obj->view('json', array('msg' => 'Not authorized'));
-            return;
-        }
-
-        $queryobj = new Caching_model();
+$queryobj = new Caching_model();
 
         $sql = "SELECT sum(iclouddata) AS icloud,
                         sum(itunesudata) AS itunesu,
@@ -801,12 +756,7 @@ class Caching_controller extends Module_controller
      public function caching_usage_widget()
      {
         $obj = new View();
-        if (! $this->authorized()) {
-            $obj->view('json', array('msg' => 'Not authorized'));
-            return;
-        }
-
-        $queryobj = new Caching_model();
+$queryobj = new Caching_model();
 
         $sql = "SELECT SUM(cachefree) AS cachefree,
                         SUM(cachelimit) AS cachelimit,
@@ -831,12 +781,7 @@ class Caching_controller extends Module_controller
      public function caching_enabled_devices()
      {
          $obj = new View();
-         if (! $this->authorized()) {
-             $obj->view('json', array('msg' => 'Not authorized'));
-             return;
-         }
-
-        // Use Eloquent for reliability and built-in group filtering
+// Use Eloquent for reliability and built-in group filtering
         $rows = Machine_model::select('machine.serial_number', 'machine.computer_name')
             ->join('caching', 'caching.serial_number', '=', 'machine.serial_number')
             ->where(function($q){
@@ -870,12 +815,7 @@ class Caching_controller extends Module_controller
     {
         $obj = new View();
 
-        if (! $this->authorized()) {
-            $obj->view('json', array('msg' => 'Not authorized'));
-            return;
-        }
-
-        $caching = new Caching_model;
+$caching = new Caching_model;
         $obj->view('json', array('msg' => $caching->retrieve_records($serial_number)));
     }
 } // END class Caching_controller
